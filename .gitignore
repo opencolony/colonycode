@@ -1,1 +1,3 @@
 open-src/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
