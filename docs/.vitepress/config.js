@@ -1,11 +1,14 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   title: 'ColonyCode 文档',
   description: 'ColonyCode 项目文档',
   head: [
     ['meta', { name: 'robots', content: 'noindex, nofollow' }]
   ],
+  mermaid: {
+  },
   vite: {
     server: {
       allowedHosts: ['docs.colonycode.yuexiaoliang.com']
@@ -24,7 +27,8 @@ export default defineConfig({
           { text: 'Agent 系统设计', link: '/agent系统设计' },
           { text: 'Agent 人类介入', link: '/agent人类介入' },
           { text: 'Agent 协作流程', link: '/agent协作流程' },
-          { text: 'Agent 类型定义', link: '/agent类型定义' }
+          { text: 'Agent 类型定义', link: '/agent类型定义' },
+          { text: 'Mermaid 测试', link: '/mermaid-test' }
         ]
       },
       {
@@ -47,4 +51,4 @@ export default defineConfig({
       }
     ]
   }
-})
+}))
