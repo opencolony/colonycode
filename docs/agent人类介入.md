@@ -18,27 +18,34 @@
 
 每个 Agent 节点在页面上展示为**树状结构**，支持交互：
 
+```mermaid
+graph TD
+    D[Distributor<br/>等待确认]
+    D -->|"[继续]"| P[Product<br/>已完成]
+    D -->|"[继续]"| A[Architect<br/>待确认]
+    D -->|"[继续]"| S1[Splitter<br/>执行中]
+    
+    S1 --> S2[Splitter<br/>待确认]
+    S1 --> S3[Splitter<br/>执行中]
+    S3 --> Dev[Developer<br/>执行中]
+    
+    classDef pending fill:#ffd700,stroke:#333
+    classDef running fill:#3498db,stroke:#333,color:#fff
+    classDef done fill:#2ecc71,stroke:#333
+    
+    class D pending
+    class P done
+    class A pending
+    class S1 running
+    class S2 pending
+    class S3 running
+    class Dev running
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                        Distributor                           │
-│                    [等待确认]  [继续]  [终止]                 │
-└─────────────────────────────────────────────────────────────┘
-         │                    │                    │
-    ┌────▼────┐          ┌────▼────┐          ┌────▼────┐
-    │ Product │          │Architect│          │Splitter │
-    │ 已完成  │          │ 待确认  │          │ 执行中  │
-    └─────────┘          └─────────┘          └─────────┘
-                                              │       │
-                                        ┌─────▼──┐ ┌─▼─────┐
-                                        │Splitter│ │Splitter│
-                                        │ 待确认 │ │执行中  │
-                                        └────────┘ └────────┘
-                                              │
-                                        ┌─────▼────┐
-                                        │ Developer│
-                                        │ 执行中   │
-                                        └──────────┘
-```
+
+**节点状态颜色**：
+- 🟡 黄色：待确认
+- 🔵 蓝色：执行中
+- 🟢 绿色：已完成
 
 ---
 

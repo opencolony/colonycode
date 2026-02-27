@@ -4,20 +4,25 @@
 
 任务分配采用**树状分发**策略，层层分散并行处理：
 
-```
-                        Distributor
-                           │
-              ┌────────────┼────────────┐
-              │            │            │
-           Product     Architect      Splitter
-              │            │            │
-        ┌─────┴─────┐  ┌───┴───┐   ┌───┴───┐
-        │            │  │       │   │       │
-     Splitter1   Splitter2  ... SplitterN
-        │            │
-     ┌──┴──┐      ┌──┴──┐
-     │     │      │     │
-  Dev1  Dev2  Dev3  Dev4  ... (并行开发)
+```mermaid
+graph TD
+    D[Distributor] --> P[Product]
+    D --> A[Architect]
+    D --> S1[Splitter]
+    
+    S1 --> S2[Splitter 1]
+    S1 --> S3[Splitter 2]
+    S1 --> SN[Splitter N]
+    
+    S2 --> Dev1[Developer 1]
+    S2 --> Dev2[Developer 2]
+    S3 --> Dev3[Developer 3]
+    S3 --> Dev4[Developer 4]
+    
+    Dev1 -.-> D
+    Dev2 -.-> D
+    Dev3 -.-> D
+    Dev4 -.-> D
 ```
 
 ### 1.1 核心机制
@@ -41,30 +46,48 @@
 
 ## 二、典型流程
 
-```
-Distributor
-    │
-    ├─→ Product (需求分析)
-    │       │
-    ├─→ Architect (架构设计)
-    │       │
-    └─→ Splitter (树状拆分)
-            │
-      ┌─────┴─────┐
-      │            │
-  Splitter1   Splitter2   ... SplitterN (并行)
-      │            │
-   ┌──┴──┐      ┌──┴──┐
-   │     │      │     │
-Dev1  Dev2  Dev3  Dev4   ... DevM (并行)
-   │     │      │     │
-   └─────┴──────┴─────┘
-          ↓
-   Reviewer (并行审查)
-          ↓
-   Documenter (并行文档)
-          ↓
-      Distributor
+```mermaid
+flowchart TB
+    D[Distributor]
+    
+    subgraph Phase1["第一阶段：分析与设计"]
+        P[Product]
+        A[Architect]
+    end
+    
+    subgraph Phase2["第二阶段：拆分与开发"]
+        S1[Splitter]
+        S2[Splitter]
+        S3[Splitter]
+        Dev1[Developer]
+        Dev2[Developer]
+        Dev3[Developer]
+        Dev4[Developer]
+    end
+    
+    subgraph Phase3["第三阶段：审查与文档"]
+        R[Reviewer]
+        Doc[Documenter]
+    end
+    
+    D --> P
+    D --> A
+    P --> S1
+    A --> S1
+    S1 --> S2
+    S1 --> S3
+    S2 --> Dev1
+    S2 --> Dev2
+    S3 --> Dev3
+    S3 --> Dev4
+    
+    Dev1 ==> R
+    Dev2 ==> R
+    Dev3 ==> R
+    Dev4 ==> R
+    
+    R ==> Doc
+    Doc ==> D
 ```
 
 ---
