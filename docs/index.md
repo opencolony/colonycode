@@ -1,6 +1,8 @@
 ---
 layout: home
 
+# 测试 AGENTS.md 工作流
+
 hero:
   name: ColonyCode
   text: AI 编程代理
