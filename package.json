@@ -1,0 +1,14 @@
+{
+  "name": "colonycode",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "docs:dev": "vitepress dev docs --port 15173 --host",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs --port 14173"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.29"
+  }
+}

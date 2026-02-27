@@ -1,0 +1,1 @@
+import{_ as a,o as e,c as s,ae as d}from"./chunks/framework.BvHJbMD4.js";const k=JSON.parse('{"title":"ColonyCode 架构方案","description":"","frontmatter":{},"headers":[],"relativePath":"架构方案.md","filePath":"架构方案.md"}'),n={name:"架构方案.md"};function i(o,t,l,r,h,p){return e(),s("div",null,[...t[0]||(t[0]=[d("",79)])])}const b=a(n,[["render",i]]);export{k as __pageData,b as default};
