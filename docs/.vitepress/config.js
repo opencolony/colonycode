@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import { getSidebar } from 'vitepress-plugin-auto-sidebar'
+import Sidebar from '@docs-site/vitepress-plugin-sidebar-resolve'
 
 export default withMermaid(defineConfig({
   title: 'ColonyCode 文档',
@@ -13,22 +13,16 @@ export default withMermaid(defineConfig({
   vite: {
     server: {
       allowedHosts: ['docs.colonycode.yuexiaoliang.com']
-    }
+    },
+    plugins: [Sidebar({
+      titleFormMd: true
+    })]
   },
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '架构方案', link: '/架构方案' }
+      { text: '架构方案', link: '/架构方案' },
+      { text: 'OpenCode', link: '/opencode' },
     ],
-    sidebar: getSidebar({
-      contentRoot: 'docs',
-      contentDirs: [
-        { path: '', title: '指南' },
-        { path: 'reference', title: '参考' }
-      ],
-      collapsible: true,
-      collapsed: false,
-      useFrontmatter: true
-    })
   },
 }))

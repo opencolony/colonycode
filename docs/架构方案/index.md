@@ -82,7 +82,7 @@ apps/server → packages/core → packages/shared
 
 ## 四、Agent 系统
 
-详见 [Agent 系统设计](./agent系统设计.md)（[类型定义](./agent类型定义.md) | [协作流程](./agent协作流程.md) | [人类介入](./agent人类介入.md)）
+详见 [Agent 系统设计](./agent系统设计.md)
 
 ---
 

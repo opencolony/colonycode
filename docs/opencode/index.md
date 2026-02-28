@@ -1,4 +1,4 @@
-# OpenCode 项目分析文档
+# OpenCode 项目分析
 
 ## 目录
 
